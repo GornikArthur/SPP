@@ -1,0 +1,22 @@
+## [ Настройки Visual Studio ]
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+## [ Результаты сборки ]
+*.exe
+*.dll
+*.pdb
+*.nupkg
+
+## [ Пакеты NuGet ]
+*.nuget.props
+*.nuget.targets
+packages/
+
+## [ Локальные настройки и логи ]
+*.log
+.DS_Store
