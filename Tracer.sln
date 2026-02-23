@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tracer.Serialization", "Tra
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tracer.Example", "Tracer.Example\Tracer.Example.csproj", "{28EC7670-8383-44EC-935A-58C823B32538}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tracer.Tests", "Tracer.Tests\Tracer.Tests.csproj", "{4DDB99E7-3D11-4BBF-B52D-9B8FD8005F98}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{28EC7670-8383-44EC-935A-58C823B32538}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{28EC7670-8383-44EC-935A-58C823B32538}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{28EC7670-8383-44EC-935A-58C823B32538}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4DDB99E7-3D11-4BBF-B52D-9B8FD8005F98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4DDB99E7-3D11-4BBF-B52D-9B8FD8005F98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4DDB99E7-3D11-4BBF-B52D-9B8FD8005F98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4DDB99E7-3D11-4BBF-B52D-9B8FD8005F98}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

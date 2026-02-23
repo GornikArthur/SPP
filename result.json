@@ -1,0 +1,23 @@
+{
+  "Threads": [
+    {
+      "ThreadId": 4,
+      "TimeMs": 166,
+      "Methods": [
+        {
+          "MethodName": "MyMethod",
+          "ClassName": "Foo",
+          "TimeMs": 166,
+          "Methods": [
+            {
+              "MethodName": "InnerMethod",
+              "ClassName": "Bar",
+              "TimeMs": 62,
+              "Methods": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
