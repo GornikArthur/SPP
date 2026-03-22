@@ -4,7 +4,14 @@ namespace DirectoryScanner.Backend;
 
 public class DirectoryScanner
 {
-    private static readonly int MaxThreads = Environment.ProcessorCount;
+    private readonly int _maxThreads;
+
+    public DirectoryScanner(int maxThreads = 0)
+    {
+        if (maxThreads < 0)
+            throw new ArgumentOutOfRangeException(nameof(maxThreads));
+        _maxThreads = maxThreads == 0 ? Environment.ProcessorCount : maxThreads;
+    }
 
     public DirectoryNode Scan(string rootPath, CancellationToken cancellationToken)
     {
@@ -13,23 +20,34 @@ public class DirectoryScanner
         queue.Enqueue(root);
 
         var countdown = new CountdownEvent(1);
-        var consumers = new Task[MaxThreads];
-        
-        for (int i = 0; i < MaxThreads; i++)
+        var consumers = new Task[_maxThreads];
+
+        for (int i = 0; i < _maxThreads; i++)
         {
             consumers[i] = Task.Run(() =>
             {
+                var spinner = new SpinWait();
                 while (!cancellationToken.IsCancellationRequested)
                 {
-                    if (!queue.TryDequeue(out var dir)) break;
-
-                    try
+                    if (queue.TryDequeue(out var dir))
                     {
-                        ProcessDirectory(dir, queue, countdown, cancellationToken);
+                        spinner.Reset();
+                        try
+                        {
+                            ProcessDirectory(dir, queue, countdown, cancellationToken);
+                        }
+                        finally
+                        {
+                            countdown.Signal();
+                        }
                     }
-                    finally
+                    else if (countdown.IsSet)
                     {
-                        countdown.Signal();
+                        break;
+                    }
+                    else
+                    {
+                        spinner.SpinOnce();
                     }
                 }
             }, cancellationToken);

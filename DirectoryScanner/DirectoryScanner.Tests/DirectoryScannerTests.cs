@@ -105,6 +105,67 @@ public class DirectoryScannerTests
         #endregion Assert
     }
 
+    public static IEnumerable<object[]> WorkerCounts =>
+    [
+        [1],
+        [2 * Environment.ProcessorCount],
+        [100]
+    ];
+
+    [Theory]
+    [MemberData(nameof(WorkerCounts))]
+    public void Scan_DifferentWorkerCounts_ReturnCorrectResults(int workerCount)
+    {
+        #region Arrange
+
+        var scanner = new Backend.DirectoryScanner(workerCount);
+        var dirPath = Path.Combine(_testRoot, "dir");
+        Directory.CreateDirectory(dirPath);
+
+        var subDir1 = Path.Combine(dirPath, "sub1");
+        var subDir2 = Path.Combine(dirPath, "sub2");
+        var nestedDir = Path.Combine(subDir1, "nested");
+        Directory.CreateDirectory(subDir1);
+        Directory.CreateDirectory(subDir2);
+        Directory.CreateDirectory(nestedDir);
+
+        File.WriteAllText(Path.Combine(dirPath, "root.txt"), "rootfile");
+        File.WriteAllText(Path.Combine(subDir1, "a.txt"), "aaa");
+        File.WriteAllText(Path.Combine(subDir2, "b.txt"), "bbbb");
+        File.WriteAllText(Path.Combine(nestedDir, "c.txt"), "cc");
+
+        #endregion Arrange
+
+        #region Act
+
+        var result = scanner.Scan(dirPath, CancellationToken.None);
+
+        #endregion Act
+
+        #region Assert
+
+        Assert.Equal(1, result.Files.Count);
+        Assert.Equal(2, result.Subdirectories.Count);
+        Assert.Equal("rootfile".Length + "aaa".Length + "bbbb".Length + "cc".Length, result.TotalSize);
+
+        var sub1Node = result.Subdirectories.First(d => d.Name == "sub1");
+        Assert.Single(sub1Node.Files);
+        Assert.Single(sub1Node.Subdirectories);
+        Assert.Equal("aaa".Length + "cc".Length, sub1Node.TotalSize);
+
+        var nestedNode = sub1Node.Subdirectories[0];
+        Assert.Single(nestedNode.Files);
+        Assert.Equal("cc".Length, nestedNode.TotalSize);
+
+        var sub2Node = result.Subdirectories.First(d => d.Name == "sub2");
+        Assert.Single(sub2Node.Files);
+        Assert.Equal("bbbb".Length, sub2Node.TotalSize);
+
+        CleanupTestDir();
+
+        #endregion Assert
+    }
+
     [Theory]
     [InlineData(25)]
     [InlineData(50)]
