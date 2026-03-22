@@ -87,10 +87,26 @@ public class ClassAndStructGenTests
 
     #endregion
 
+
+    class MyClass
+    {
+		private int a = 5;
+		private MyClass()
+        {
+        
+        }
+    }
+
+
+            
     [Fact]
     public void Faker_Generate_ClassWithFieldsAndProperties()
     {
-        var user = _systemUnderTest.Create<User>();
+
+        MyClass inst = (MyClass)Activator.CreateInstance(typeof(MyClass));
+		Assert.NotNull(inst);
+
+		var user = _systemUnderTest.Create<User>();
 
         Assert.NotNull(user);
         Assert.NotNull(user.Name);

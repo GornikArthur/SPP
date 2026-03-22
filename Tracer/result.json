@@ -2,17 +2,17 @@
   "Threads": [
     {
       "ThreadId": 4,
-      "TimeMs": 166,
+      "TimeMs": 163,
       "Methods": [
         {
           "MethodName": "MyMethod",
           "ClassName": "Foo",
-          "TimeMs": 166,
+          "TimeMs": 163,
           "Methods": [
             {
               "MethodName": "InnerMethod",
               "ClassName": "Bar",
-              "TimeMs": 62,
+              "TimeMs": 60,
               "Methods": []
             }
           ]

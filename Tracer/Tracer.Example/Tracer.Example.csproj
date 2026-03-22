@@ -10,6 +10,24 @@
   <ItemGroup>
     <ProjectReference Include="..\Tracer.Core\Tracer.Core.csproj" />
     <ProjectReference Include="..\Tracer.Serialization\Tracer.Serialization.csproj" />
+    <!-- Build plugins but don't reference them at compile time -->
+    <ProjectReference Include="..\Tracer.Serialization.Json\Tracer.Serialization.Json.csproj"
+                      ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Tracer.Serialization.Xml\Tracer.Serialization.Xml.csproj"
+                      ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\Tracer.Serialization.Yaml\Tracer.Serialization.Yaml.csproj"
+                      ReferenceOutputAssembly="false" />
   </ItemGroup>
+
+  <Target Name="CopyPlugins" AfterTargets="Build">
+    <ItemGroup>
+      <PluginFiles Include="..\Tracer.Serialization.Json\bin\$(Configuration)\$(TargetFramework)\Tracer.Serialization.Json.dll" />
+      <PluginFiles Include="..\Tracer.Serialization.Xml\bin\$(Configuration)\$(TargetFramework)\Tracer.Serialization.Xml.dll" />
+      <PluginFiles Include="..\Tracer.Serialization.Yaml\bin\$(Configuration)\$(TargetFramework)\Tracer.Serialization.Yaml.dll" />
+      <PluginFiles Include="..\Tracer.Serialization.Yaml\bin\$(Configuration)\$(TargetFramework)\YamlDotNet.dll" />
+    </ItemGroup>
+    <MakeDir Directories="$(OutputPath)Plugins" />
+    <Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(OutputPath)Plugins" SkipUnchangedFiles="true" />
+  </Target>
 
 </Project>

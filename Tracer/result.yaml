@@ -1,12 +1,12 @@
 threads:
 - threadId: 4
-  timeMs: 166
+  timeMs: 163
   methods:
   - methodName: MyMethod
     className: Foo
-    timeMs: 166
+    timeMs: 163
     methods:
     - methodName: InnerMethod
       className: Bar
-      timeMs: 62
+      timeMs: 60
       methods: []
