@@ -43,17 +43,17 @@
 
                         <TextBlock Text="{Binding Name}"
                                    Margin="5,0"
-                                   Foreground="Azure"
+                                   Foreground="#FFEEDD"
                                    FontSize="14" />
 
                         <TextBlock Text="{Binding SizeText}"
                                    Margin="5,0"
-                                   Foreground="Azure"
+                                   Foreground="#FFEEDD"
                                    FontSize="14" />
 
                         <TextBlock Text="{Binding PercentageText}"
                                    Margin="5,0"
-                                   Foreground="Azure"
+                                   Foreground="#FFEEDD"
                                    FontSize="14" />
                     </StackPanel>
                 </HierarchicalDataTemplate>
@@ -69,17 +69,17 @@
 
                         <TextBlock Text="{Binding Name}"
                                    Margin="5,0"
-                                   Foreground="Azure"
+                                   Foreground="#FFEEDD"
                                    FontSize="14" />
 
                         <TextBlock Text="{Binding SizeText}"
                                    Margin="5,0"
-                                   Foreground="Azure"
+                                   Foreground="#FFEEDD"
                                    FontSize="14" />
 
                         <TextBlock Text="{Binding PercentageText}"
                                    Margin="5,0"
-                                   Foreground="Azure"
+                                   Foreground="#FFEEDD"
                                    FontSize="14" />
                     </StackPanel>
                 </DataTemplate>
