@@ -16,14 +16,6 @@
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Views -->
-            <DataTemplate DataType="{x:Type viewModels:AboutViewModel}">
-                <view:AboutView/>
-            </DataTemplate>
-            
-            <DataTemplate DataType="{x:Type viewModels:HelpViewModel}">
-                <view:HelpView/>
-            </DataTemplate>
-            
             <DataTemplate DataType="{x:Type viewModels:DirectoryScannerViewModel}">
                 <view:DirectoryScannerView/>
             </DataTemplate>

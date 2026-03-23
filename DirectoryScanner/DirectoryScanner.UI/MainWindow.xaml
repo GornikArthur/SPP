@@ -103,16 +103,7 @@
                     
                     <RadioButton Content="Scanner"
                                  Style="{StaticResource LeftMenuButtonTheme}"
-                                 IsChecked="True"
-                                 Command="{Binding DirectoryScannerViewCommand}"/>
-                    
-                    <RadioButton Content="About"
-                                 Style="{StaticResource LeftMenuButtonTheme}"
-                                 Command="{Binding AboutViewCommand}"/>
-
-                    <RadioButton Content="Help" 
-                                 Style="{StaticResource LeftMenuButtonTheme}"
-                                 Command="{Binding HelpViewCommand}"/>
+                                 IsChecked="True"/>
 
                 </StackPanel>
             </Border>

@@ -5,16 +5,10 @@ namespace DirectoryScanner.UI.MVVM.ViewModels;
 
 public class MainViewModel : ObservableObject
 {
-    public AboutViewModel AboutVm { get; set; }
-    public HelpViewModel HelpVm { get; set; }
     public DirectoryScannerViewModel DirectoryScannerVm { get; set; }
 
     public RelayCommand MinimizeWindowCommand { get; set; }
     public RelayCommand CloseWindowCommand { get; set; }
-    
-    public RelayCommand AboutViewCommand { get; set; }
-    public RelayCommand HelpViewCommand { get; set; }
-    public RelayCommand DirectoryScannerViewCommand { get; set; }
 
     private object _currentView;
     public object CurrentView
@@ -29,17 +23,12 @@ public class MainViewModel : ObservableObject
 
     public MainViewModel()
     {
-        AboutVm = new AboutViewModel();
-        HelpVm = new HelpViewModel();
         DirectoryScannerVm = new DirectoryScannerViewModel();
 
-        CurrentView = DirectoryScannerVm; 
-        
+        CurrentView = DirectoryScannerVm;
+
         MinimizeWindowCommand = new RelayCommand(MinimizeWindow);
         CloseWindowCommand = new RelayCommand(CloseWindow);
-        AboutViewCommand = new RelayCommand(obj => CurrentView = AboutVm );
-        HelpViewCommand = new RelayCommand(obj => CurrentView = HelpVm );
-        DirectoryScannerViewCommand = new RelayCommand(obj => CurrentView = DirectoryScannerVm );
     }
     
     void MinimizeWindow(object parameter)
